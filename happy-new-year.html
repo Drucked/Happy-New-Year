@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060607">
+<title>سنة جديدة سعيدة</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#050506}body{margin:0;min-height:100vh;min-height:100svh;background:#050506;color:#efe9dc;font-family:"Geeza Pro",Tahoma,Arial,sans-serif;overflow-x:hidden}button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid #fff2bd;outline-offset:5px}button:disabled{cursor:default}[hidden]{display:none!important}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;width:min(100%,560px);margin:auto;min-height:100vh;min-height:100svh;padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 14px;border-bottom:1px solid #29251e;color:#a4a096;font-size:12px}
+header .brand{color:#c6ba9e}.sound{background:none;color:#d4c5a5;border:1px solid #484238;border-radius:20px;padding:7px 12px;min-height:36px;font-size:12px}
+section{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;animation:appear .65s ease both} @keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+h1,h2,p{margin:0}h1{font-size:clamp(25px,6.3vw,38px);font-weight:500;line-height:1.5}p{line-height:1.75;font-size:16px;color:#c0baae}.tiny{font-size:12px;color:#989083}
+.step{display:flex;align-items:center;gap:8px;margin:14px 0 0;direction:ltr}.step i{width:18px;height:2px;background:#38342b;display:block}.step i.active{background:#ebcf77;box-shadow:0 0 9px #ffe58a88}
+#play{gap:12px;justify-content:center}.field{width:100%;height:clamp(240px,43vh,340px);position:relative;isolation:isolate;direction:ltr}.field::before{content:"";position:absolute;inset:8% 2% 6%;background:radial-gradient(ellipse,#a6832518 0,transparent 68%);pointer-events:none}.box{position:absolute;inset:0;display:grid;place-items:center;background:none;border:0;padding:0;width:100%;height:100%;z-index:2;color:#f5d34f;transition:opacity .4s}.box:disabled{pointer-events:none}.box canvas{width:100%;height:100%;display:block}
+.snaps{position:absolute;inset:0;z-index:3;pointer-events:none}.snap{width:60px;height:60px;position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;place-content:center;opacity:0;border:0;background:transparent;pointer-events:auto;color:#f3e5c7;padding:0;border-radius:50%;transition:opacity .2s;touch-action:manipulation}
+.snap pre{margin:0;direction:ltr;text-align:center;font:700 10px/1.02 ui-monospace,Menlo,Consolas,monospace;white-space:pre;transform:rotate(var(--r));text-shadow:0 0 12px #ffefbe65}.snap:before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px dashed #a69e743d;animation:pulse 2.6s infinite}.snap:disabled{pointer-events:none}.snap.fall{animation:spill var(--duration) cubic-bezier(.16,.75,.35,1) var(--delay) both}.snap.gone{opacity:0!important;animation:none;transform:translate(-50%,-50%) scale(.25);pointer-events:none}.snap.gone:before{display:none}
+@keyframes spill{0%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(-170deg) scale(.6)}22%{opacity:1}75%{transform:translate(-50%,-56%) rotate(12deg)}100%{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes pulse{50%{opacity:.35;transform:scale(.92)}}
+.action{min-height:50px;min-width:205px;max-width:100%;background:#e3c55c;border:1px solid #ffe18a;color:#29200d;border-radius:6px;padding:12px 23px;font-weight:700;box-shadow:0 0 30px #edc6581c}.action:active{transform:scale(.97)}.action:disabled{opacity:.4}
+#remaining{font-size:14px;color:#e0cc95;min-height:26px;direction:rtl}.meter{display:flex;gap:7px;direction:ltr;justify-content:center}.meter span{width:7px;height:7px;border:1px solid #aa965e;transform:rotate(45deg);background:#2c271c}.meter span.done{background:#e8c968;box-shadow:0 0 9px #feec98aa}
+#envelope{border:0;background:none;color:#e2cfa5;position:relative;padding:20px 5px;max-width:100%;min-height:200px}.letter-art{direction:ltr;white-space:pre;font:600 clamp(9px,2.6vw,14px)/1.13 ui-monospace,Menlo,Consolas,monospace;margin:0;color:#e3d0a3;text-shadow:0 0 16px #e0bc6854;animation:float 3.5s ease-in-out infinite}.letter-art .seal{color:#d47753}.envelope-tag{position:relative;display:block;margin-top:10px;color:#c7b996;font-size:12px}
+@keyframes float{50%{transform:translateY(-6px)}}.letter{width:100%;padding:28px 20px 24px;border:1px solid #7c6940;border-radius:7px;background:radial-gradient(at 50% 0,#252015,#17140f 70%);box-shadow:0 0 50px #ad8c2b16;text-align:center;animation:unseal .8s cubic-bezier(.2,.7,.25,1) both}.letter h2{font-size:28px;color:#f2dbaa;font-weight:500;margin-bottom:20px}.letter p{font-size:18px;line-height:2;color:#f5ead6;margin:10px 0}.letter .ornament{font:13px monospace;color:#cba95d;margin:13px 0}.letter .action{margin-top:18px}
+@keyframes unseal{from{opacity:0;transform:translateY(18px) scaleY(.25);transform-origin:top}to{opacity:1;transform:none}}#final{justify-content:center;gap:12px}.year{direction:ltr;font:400 clamp(64px,19vw,112px)/1 Georgia,serif;letter-spacing:.04em;color:#fff0bb;text-shadow:0 0 35px #f0c66c94,0 0 70px #e3983c47}.final-title{font-size:clamp(25px,7vw,40px);color:#ffedd0;text-shadow:0 0 18px #aa8c48}.final-copy{max-width:380px;color:#d9cbb5;text-shadow:0 2px 8px #000}.reset{margin-top:25px;background:#080809a8;border:1px solid #524b3f;border-radius:30px;padding:11px 20px;color:#b9ad98;min-height:43px}.final-caption{font:12px ui-monospace,Menlo,monospace;color:#d2bd8c;letter-spacing:.12em;direction:ltr}
+body.celebrating header{border-color:transparent}body.celebrating #final{background:radial-gradient(ellipse at center,#050506bc,transparent 64%)}
+@media(max-height:620px){main{padding-top:12px}.field{height:245px}section{gap:8px}h1{font-size:24px}.letter{padding:20px 16px}.letter p{font-size:16px}.letter h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}.snap.fall{opacity:1}}
+#envelope{width:100%;max-width:430px;padding:0;min-height:0}#envelopeArt{display:block;width:100%;height:clamp(200px,39vh,300px);pointer-events:none}#envelope:disabled{opacity:1}#envelopeHint{margin:0 0 8px}.letter{background:#090909;border:1px dashed #bca16b;box-shadow:0 0 44px #b58b251a;position:relative;padding:28px 20px 24px}.letter::before,.letter::after{position:absolute;color:#c6a665;font:13px ui-monospace,Menlo,monospace;letter-spacing:.12em;left:50%;transform:translateX(-50%);white-space:nowrap;background:#090909;padding:0 7px;content:"+--- * ---+"}.letter::before{top:-8px}.letter::after{bottom:-8px}.letter h2{color:#f5e4b7}.letter p{color:#f2e9d9}.letter .ornament{letter-spacing:.45em;font-family:monospace}</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<header><span class="brand">ليلة رأس السنة</span><button id="sound" class="sound" type="button" aria-pressed="true">الصوت: تشغيل</button></header>
+<div class="step" aria-hidden="true"><i class="active"></i><i></i><i></i></div>
+<section id="play">
+<h1>قبل ما تبدأ السنة اليديدة...</h1>
+<p id="instruction">افتحوا العلبة، هذي ما عليها مخالفة إن شاء الله.</p>
+<div class="field">
+<button class="box" id="box" type="button" aria-label="افتح علبة فرقعات"><canvas id="packet" aria-hidden="true"></canvas></button>
+<div class="snaps" id="snaps"></div>
+</div>
+<div class="meter" id="meter" aria-hidden="true"></div>
+<div id="remaining" aria-live="polite">اضغطوا على علبة الـ POP POP</div>
+<button id="openBox" type="button" class="action">افتح العلبة</button>
+<button id="toLetter" type="button" class="action" hidden>باقي لكم رسالة ✧</button>
+</section>
+<section id="letterStage" hidden>
+<h1>رسالة لكم</h1>
+<button id="envelope" aria-label="افتح الرسالة" type="button">
+<canvas id="envelopeArt" aria-hidden="true"></canvas>
+<span class="envelope-tag" id="envelopeHint">اضغطوا لفتح الرسالة</span>
+</button>
+<article id="letter" class="letter" hidden>
+<h2>من القلب</h2>
+<p>كل عام وأنتم بخير! عسى السنة اليديدة تكون أحلى من اللي طافت، ومليانة لحظات حلوة وأخبار تفرّحكم.</p>
+<div class="ornament">· · · ✧ · · ·</div>
+<p>اللهم اجعلها سنة خير وبركة، وارزقنا فيها الصحة والعافية وراحة البال، واكتب لنا أجمل الأقدار وحقّق لنا ما نتمنى.</p>
+<button id="celebrate" type="button" class="action">إلى سنة جديدة ✧</button>
+</article>
+</section>
+<section id="final" hidden>
+<div class="final-caption">HAPPY NEW YEAR</div>
+<div class="year">2027</div>
+<h2 class="final-title">كل عام وأنتم بخير</h2>
+<p class="final-copy">عسى ٢٠٢٧ تكون سنة خير وسعادة على الجميع.</p>
+<button id="restart" class="reset" type="button">نحتفل من جديد ↻</button>
+</section>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)], reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sky=$('#sky'), sc=sky.getContext('2d'), packet=$('#packet'), pc=packet.getContext('2d');
+const TAU=Math.PI*2, rnd=(a,b)=>a+Math.random()*(b-a), clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+let W=0,H=0,ratio=1,pw=0,ph=0,phase='sealed',openedAt=0,popped=0,muted=false,ac=null,particles=[],rockets=[],nextLaunch=0,frameLast=0,stars=[],run=0;
+const palettes=['#ffdf86','#f4a65b','#e4a9ed','#a9caff','#94e2c1','#fff2cb'];
+function resize(){W=innerWidth;H=innerHeight;ratio=Math.min(2,devicePixelRatio||1);sky.width=Math.round(W*ratio);sky.height=Math.round(H*ratio);sc.setTransform(ratio,0,0,ratio,0,0);stars=Array.from({length:80},()=>({x:Math.random()*W,y:Math.random()*H,a:rnd(.12,.65),f:rnd(.5,1.6),s:Math.random()<.15?'+':'.'}));}
+window.addEventListener('resize',resize);resize();
+function unlock(){if(muted)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=ac||new A();if(ac.state==='suspended')ac.resume().catch(()=>{});}catch(e){}}
+function popSound(soft=false){
+ if(muted)return;unlock();if(!ac)return;
+ try{
+  const t=ac.currentTime, rate=ac.sampleRate, length=Math.ceil(rate*.044);
+  const buffer=ac.createBuffer(1,length,rate),data=buffer.getChannelData(0);
+  let last=0;
+  for(let i=0;i<length;i++){
+   const sec=i/rate,noise=Math.random()*2-1;
+   const attack=Math.min(1,sec/.0007);
+   const envelope=attack*(Math.exp(-sec/.0031)*.85+Math.exp(-sec/.011)*.15);
+   data[i]=(noise*.83+(noise-last)*.12)*envelope;last=noise;
+  }
+  const source=ac.createBufferSource(),filter=ac.createBiquadFilter(),gain=ac.createGain();
+  source.buffer=buffer;filter.type='highpass';filter.frequency.value=700;filter.Q.value=.5;gain.gain.value=soft?.32:.85;
+  source.connect(filter);filter.connect(gain);gain.connect(ac.destination);source.start(t);
+ }catch(e){}
+}
+$('#sound').onclick=()=>{muted=!muted;$('#sound').textContent=muted?'الصوت: إيقاف':'الصوت: تشغيل';$('#sound').setAttribute('aria-pressed',String(!muted));if(!muted)unlock()};
+function burst(x,y,color,n=34,power=1){for(let i=0;i<n;i++){const a=rnd(0,TAU),v=rnd(28,125)*power;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rnd(.45,1.25)*Math.sqrt(power),max:0,c:Math.random()<.28?'#fff5da':color,g:rnd(15,42),ch:['*','+','.',':','x','o'][Math.floor(rnd(0,6))],sz:rnd(8,15),trail:phase==='final'});const p=particles[particles.length-1];p.max=p.life;}if(particles.length>1550)particles.splice(0,particles.length-1550);}
+function firework(now){const x=rnd(W*.13,W*.87),y=rnd(H*.12,H*.62),c=palettes[Math.floor(rnd(0,palettes.length))];rockets.push({x:rnd(W*.2,W*.8),y:H+8,tx:x,ty:y,t:0,d:rnd(.65,1.15),sx:0,sy:H+8,c});rockets[rockets.length-1].sx=rockets[rockets.length-1].x;nextLaunch=now+rnd(270,660);}
+function effects(now,dt){sc.clearRect(0,0,W,H);sc.textAlign='center';sc.textBaseline='middle';sc.font='10px ui-monospace, Menlo, monospace';for(const s of stars){sc.globalAlpha=s.a*(.72+.28*Math.sin(now*.001*s.f+s.x));sc.fillStyle='#e3d9b8';sc.fillText(s.s,s.x,s.y);}sc.globalAlpha=1;
+ if(phase==='final'&&now>nextLaunch){if(reduced){burst(rnd(W*.1,W*.9),rnd(H*.08,H*.65),palettes[Math.floor(rnd(0,palettes.length))],22,.8);nextLaunch=now+1800}else firework(now);}
+ for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.t+=dt;const f=clamp(r.t/r.d,0,1),e=1-(1-f)**1.5;r.x=r.sx+(r.tx-r.sx)*e;r.y=r.sy+(r.ty-r.sy)*e;sc.fillStyle=r.c;for(let j=0;j<8;j++){sc.globalAlpha=(1-j/8)*.85;sc.fillText(j<2?'*':'.',r.x-(r.tx-r.sx)*j*.009,r.y+j*8)}sc.globalAlpha=1;if(f>=1){burst(r.tx,r.ty,r.c,Math.floor(rnd(62,105)),rnd(1.25,1.9));rockets.splice(i,1);}}
+ for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life-=dt;if(p.life<=0){particles.splice(i,1);continue}let a=p.life/p.max;p.vx*=Math.pow(.76,dt);p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;sc.fillStyle=p.c;sc.font=p.sz+'px ui-monospace, Menlo, monospace';if(p.trail&&!reduced){for(let j=3;j>0;j--){sc.globalAlpha=a*.18*(1-j/5);sc.fillText('.',p.x-p.vx*j*.024,p.y-p.vy*j*.024)}}sc.globalAlpha=a;sc.fillText(p.ch,p.x,p.y);}sc.globalAlpha=1;}
+function packetArt(now){
+ const rect=packet.getBoundingClientRect();if(!rect.width||!rect.height)return;
+ const w=rect.width,h=rect.height;if(w!==pw||h!==ph){pw=w;ph=h;packet.width=Math.round(w*ratio);packet.height=Math.round(h*ratio);pc.setTransform(ratio,0,0,ratio,0,0)}
+ pc.clearRect(0,0,w,h);if(!['sealed','spilling','popping','complete'].includes(phase))return;
+ const f=phase==='sealed'?0:clamp((now-openedAt)/660,0,1),t=1-(1-f)**3;
+ const retreat=phase==='sealed'?0:clamp((now-openedAt-700)/650,0,1);
+ const size=Math.min(w*.81/272,h*.69/178)*(1-.55*retreat);
+ const shift=reduced?0:Math.sin(now*.0018)*2;
+ pc.save();pc.translate(w*.49+retreat*15,h*(.48-.26*retreat)+shift);pc.rotate(-.066);pc.scale(size,size);
+ const L=-136,R=136,T=-89,B=89,D=18;
+ function path(points){pc.beginPath();points.forEach((p,i)=>i?pc.lineTo(p[0],p[1]):pc.moveTo(p[0],p[1]));pc.closePath()}
+ function face(points,base,ink,glyph,spacing=6){
+   pc.save();path(points);pc.fillStyle=base;pc.fill();pc.clip();pc.fillStyle=ink;pc.font='7px ui-monospace, Menlo, monospace';pc.textAlign='center';pc.textBaseline='middle';
+   const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+   for(let y=Math.floor(Math.min(...ys));y<=Math.max(...ys);y+=spacing+1){for(let x=Math.floor(Math.min(...xs));x<=Math.max(...xs);x+=spacing){pc.fillText(glyph[(Math.abs(Math.round(x+y)))%glyph.length],x,y);}}
+   pc.restore();path(points);pc.strokeStyle='#a67a02';pc.lineWidth=1;pc.stroke();
+ }
+ const rectpts=(l,u,r,b)=>[[l,u],[r,u],[r,b],[l,b]];
+ function txt(s,x,y,sz,c,weight='900',font='Arial Black, Arial, sans-serif'){pc.fillStyle=c;pc.font=weight+' '+sz+'px '+font;pc.textAlign='left';pc.textBaseline='top';pc.fillText(s,x,y);}
+ function tray(){
+   face([[L,B],[R,B],[R+8,B+D],[L+8,B+D]],'#b99405','#d7b920','++++',5);
+   face([[R,T],[R+8,T+D],[R+8,B+D],[R,B]],'#b19503','#e0bf18','//',5);
+   face(rectpts(L,T,R,B),'#d5aa05','#f8d82f','###.',5);
+   face(rectpts(L+9,T+9,R-9,B-10),'#3c300e','#73591c','.:',6);
+   // Little crumpled paper snaps tucked in the tray.
+   pc.textAlign='center';pc.textBaseline='middle';pc.font='bold 12px monospace';for(let j=0;j<3;j++)for(let i=0;i<5;i++){const x=L+30+i*52+(j%2)*5,y=T+30+j*53;pc.fillStyle='#ede1ba';pc.fillText('(@)',x,y);pc.fillText(' ~',x,y+9);}
+ }
+ function cover(){
+   // The broad yellow printed face of a classic Pop Pop box.
+   face([[L,B],[R,B],[R+6,B+D],[L+6,B+D]],'#b99a01','#e3c720','++:',5);
+   face([[R,T],[R+6,T+D],[R+6,B+D],[R,B]],'#b89c02','#d7bc0c','//',5);
+   face(rectpts(L,T,R,B),'#ffea19','#ffe326','.:+',6);
+   pc.strokeStyle='#a98a06';pc.lineWidth=.8;pc.strokeRect(L+3,T+3,R-L-6,B-T-6);
+   txt('POP',L+15,T+8,59,'#b62e13');
+   txt('POP',L+42,T+61,43,'#b62e13');
+   // A blue character drawn entirely from text symbols, not an imported image.
+   const mascot=['   .----.','  /@@@@@@\\','  | o  o |','  |  __  |','   \\____/','  __/::\\__',' / /::::\\ \\','*  |::::|  *','   /::::\\','  /______\\','    || ||','    LJ LJ'];
+   mascot.forEach((line,i)=>txt(line,R-101,T+18+i*8.6,9.9,'#006ba2','700','ui-monospace, Menlo, monospace'));
+   txt('*',L+15,T+78,31,'#a93412','700','monospace');
+   txt('NOVELTY SNAP POPPERS',L+18,B-47,11.5,'#392e07','800','Arial, sans-serif');
+   txt('POP!   POP!   POP!',L+18,B-30,10,'#543b0a','700','monospace');
+   txt('2027  /  CELEBRATION EDITION',L+18,B-15,7.9,'#5d4409','700','monospace');
+   txt('POP POP',L+93,B+4,10,'#765409','800','Arial, sans-serif');
+ }
+ if(f>0){tray();pc.save();pc.translate(-37*t,-48*t);pc.rotate(-t*.15);cover();pc.restore();}
+ else cover();
+ pc.restore();
+}
+const locations=[[13,55,-22],[35,48,25],[64,51,-15],[85,55,32],[15,82,18],[38,82,-28],[62,82,8],[85,82,-34]];
+const art=['   __\n .(##).\n(######)\n \\####/\n   \\_','   _\n .(%%).\n(%%%%%%)\n \\%%%%/\n    \\','   ._\n .(**).\n(******)\n \\****/\n   \\-'];
+function startBox(){if(phase!=='sealed')return;unlock();popSound(true);phase='spilling';openedAt=performance.now();$('#box').disabled=true;$('#openBox').hidden=true;$('#instruction').textContent='كل وحدة لها فرقعة... اضغطوا عليها!';$('#remaining').textContent='٨ فرقعات باقية';const seq=++run;for(let i=0;i<locations.length;i++){const [x,y,r]=locations[i];const b=document.createElement('button');b.className='snap';b.type='button';b.disabled=true;b.setAttribute('aria-label','فرقعة '+(i+1));b.style.setProperty('--x',x+'%');b.style.setProperty('--y',y+'%');b.style.setProperty('--dx',(50-x)+'cqw');b.style.setProperty('--dy',(38-y)+'cqh');/* percentages of actual field via pixels, supported even in older Safari */const field=$('.field').getBoundingClientRect();b.style.setProperty('--dx',((50-x)*field.width/100)+'px');b.style.setProperty('--dy',((38-y)*field.height/100)+'px');b.style.setProperty('--r',r+'deg');b.style.setProperty('--delay',(reduced?0:240+i*83)+'ms');b.style.setProperty('--duration',(reduced?1:630+i*12)+'ms');const pre=document.createElement('pre');pre.textContent=art[i%art.length];pre.setAttribute('aria-hidden','true');b.append(pre);b.onclick=()=>tapSnap(b,i);$('#snaps').append(b);b.classList.add('fall');setTimeout(()=>{if(seq===run&&b.isConnected)b.disabled=false},reduced?5:820+i*95);}
+ setTimeout(()=>{if(seq===run&&phase==='spilling')phase='popping'},reduced?5:1570);}
+function tapSnap(b,i){if(!['spilling','popping'].includes(phase)||b.disabled||b.classList.contains('gone'))return;const rect=b.getBoundingClientRect();b.disabled=true;b.classList.add('gone');popSound();burst(rect.left+rect.width/2,rect.top+rect.height/2,palettes[i%palettes.length],reduced?10:42,1.05);popped++;$('#meter').children[popped-1].classList.add('done');$('#remaining').textContent=popped===8?'خلصت الفرقعات ✧':'باقي '+(8-popped).toLocaleString('ar')+' من ٨';if(popped===8){phase='complete';$('#instruction').textContent='والحين، الرسالة.';$('#toLetter').hidden=false;}}
+function step(n){$$('.step i').forEach((e,i)=>e.classList.toggle('active',i<=n))}
+let letterOpened=0,ew=0,eh=0;
+const EC=$('#envelopeArt'),ec=EC.getContext('2d'),em=document.createElement('canvas'),emc=em.getContext('2d',{willReadFrequently:true});
+function envelopeArt(now){
+ if(!['letter','opening'].includes(phase))return;
+ const r=EC.getBoundingClientRect();if(!r.width||!r.height)return;
+ const w=r.width,h=r.height;
+ if(w!==ew||h!==eh){ew=w;eh=h;EC.width=Math.round(w*ratio);EC.height=Math.round(h*ratio);ec.setTransform(ratio,0,0,ratio,0,0)}
+ ec.clearRect(0,0,w,h);
+ const cols=Math.max(32,Math.floor(w/4.6)),rows=Math.max(20,Math.floor(h/7.3)),cw=w/cols,ch=h/rows;
+ em.width=cols*4;em.height=rows*4;
+ const mw=em.width,mh=em.height,ww=mw*.77,hh=mh*.51,x=(mw-ww)/2,y=mh*.45-hh*.31+Math.sin(now*.002)*1.7;
+ const t=phase==='opening'?clamp((now-letterOpened)/850,0,1):0,e=1-(1-t)**3;
+ emc.save();emc.translate(x,y);
+ function poly(points,fill,stroke='#bbc3cd',line=1.6){emc.beginPath();points.forEach((p,i)=>i?emc.lineTo(...p):emc.moveTo(...p));emc.closePath();emc.fillStyle=fill;emc.fill();emc.strokeStyle=stroke;emc.lineWidth=line;emc.stroke();}
+ function line(x1,y1,x2,y2,c){emc.beginPath();emc.moveTo(x1,y1);emc.lineTo(x2,y2);emc.strokeStyle=c;emc.lineWidth=1.5;emc.stroke();}
+ // Back plate of the envelope.
+ poly([[0,0],[ww,0],[ww,hh],[0,hh]],'#8b9097','#f5f7f9',2);
+ if(e>0){
+   poly([[0,0],[ww,0],[ww*.5,-hh*.52*e]],'#d0d5db','#ffffff',1.5);
+   const py=hh*.2-hh*.8*e,px=ww*.12,pw=ww*.76,ph=hh*.88;
+   poly([[px,py],[px+pw,py],[px+pw,py+ph],[px,py+ph]],'#f8fafb','#ffffff',1.7);
+   line(px+pw*.17,py+ph*.23,px+pw*.83,py+ph*.23,'#a6adb5');
+   for(let i=0;i<3;i++)line(px+pw*.20,py+ph*(.38+i*.12),px+pw*(i===2?.61:.82),py+ph*(.38+i*.12),'#b9c0c7');
+ }
+ // Folded front triangles, shaded separately for a real envelope silhouette.
+ poly([[0,0],[ww*.5,hh*.55],[0,hh]],'#e0e4e9','#f5f7fa',1.2);
+ poly([[ww,0],[ww*.5,hh*.55],[ww,hh]],'#bfc6cf','#e9edf2',1.2);
+ poly([[0,hh],[ww*.5,hh*.37],[ww,hh]],'#cfd5dc','#f6f8fa',1.4);
+ if(e<.08){
+   poly([[0,0],[ww,0],[ww*.5,hh*.60]],'#f0f3f7','#ffffff',1.5);
+   emc.beginPath();emc.arc(ww*.5,hh*.56,hh*.13,0,TAU);emc.fillStyle='#a95540';emc.fill();emc.lineWidth=2;emc.strokeStyle='#efb783';emc.stroke();
+   emc.fillStyle='#f5d7a1';emc.font='bold '+hh*.13+'px monospace';emc.textAlign='center';emc.textBaseline='middle';emc.fillText('*',ww*.5,hh*.56);
+ }
+ emc.restore();
+ const pixels=emc.getImageData(0,0,mw,mh).data,chars='.:+*#%@';
+ ec.textAlign='center';ec.textBaseline='middle';ec.font='bold '+Math.min(ch*.98,cw*1.65)+'px ui-monospace, Menlo, Consolas, monospace';
+ for(let yy=0;yy<rows;yy++)for(let xx=0;xx<cols;xx++){
+  const i=((yy*4+2)*mw+xx*4+2)*4;if(pixels[i+3]<55)continue;
+  const rr=pixels[i],gg=pixels[i+1],bb=pixels[i+2],lum=(rr*.25+gg*.65+bb*.1)/255;
+  let ci=Math.max(1,Math.min(6,Math.round(lum*7)));
+  const shimmer=((xx*17+yy*23+Math.floor(now/190))%31===0);
+  const c=shimmer?'+':chars[ci];ec.fillStyle=shimmer?'#ffffff':'rgb('+rr+','+gg+','+bb+')';
+  ec.fillText(c,(xx+.5)*cw,(yy+.5)*ch);
+ }
+}
+
+function toLetter(){if(phase!=='complete')return;phase='letter';$('#play').hidden=true;$('#letterStage').hidden=false;$('#letter').hidden=true;$('#envelope').hidden=false;$('#envelope').disabled=false;$('#envelopeHint').textContent='اضغطوا لفتح الرسالة';step(1);$('#envelope').focus({preventScroll:true});}
+function openLetter(){if(phase!=='letter')return;phase='opening';letterOpened=performance.now();$('#envelope').disabled=true;$('#envelopeHint').textContent='';const seq=run;setTimeout(()=>{if(seq!==run||phase!=='opening')return;phase='reading';$('#envelope').hidden=true;$('#letter').hidden=false;$('#celebrate').focus({preventScroll:true});},reduced?0:950);}
+function finish(){if(phase!=='reading')return;phase='final';$('#letterStage').hidden=true;$('#final').hidden=false;document.body.classList.add('celebrating');step(2);nextLaunch=0;window.scrollTo({top:0,behavior:'auto'});popSound(true);}
+function reset(){run++;phase='sealed';popped=0;openedAt=0;particles=[];rockets=[];$('#snaps').replaceChildren();$('#meter').replaceChildren(...Array.from({length:8},()=>document.createElement('span')));$('#box').disabled=false;$('#openBox').hidden=false;$('#toLetter').hidden=true;$('#remaining').textContent='اضغطوا على علبة الـ POP POP';$('#instruction').textContent='افتحوا العلبة، هذي ما عليها مخالفة إن شاء الله.';$('#play').hidden=false;$('#final').hidden=true;$('#letterStage').hidden=true;document.body.classList.remove('celebrating');step(0);pw=0;ph=0;window.scrollTo({top:0,behavior:'auto'});}
+$('#box').onclick=startBox;$('#openBox').onclick=startBox;$('#toLetter').onclick=toLetter;$('#envelope').onclick=openLetter;$('#celebrate').onclick=finish;$('#restart').onclick=reset;
+function loop(now){const dt=clamp((now-(frameLast||now))/1000,0,.05);frameLast=now;effects(now,dt);packetArt(now);envelopeArt(now);requestAnimationFrame(loop);}
+reset();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
